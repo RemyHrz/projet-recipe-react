@@ -54,24 +54,31 @@ header {
 }
 
 .recipeDetails{
-  padding:0%, 10%;
-  margin:auto;
-  max-width: fit-content;
+  padding:0% 10%;
+  margin-left:auto;
+  width: fit-content;
   h1{
     text-align: center;
-    margin-bottom: 1rem
+    margin-bottom: 1rem;
+    max-width: fit-content;
   };
-  .recipeFields{
-    text-align:justify;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    margin-right: 2%;
-  };
+
   .Description{
     margin-top: 2%;
     display:flex;
+    width: fit-content;
+    .recipeFields{
+      text-align:justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      margin-right: 2%;
+    };
   };
+  p{
+    max-width: 100%;
+    word-wrap: break-word;
+  }
   
   .recipeImage{
     max-height: 35vh;
