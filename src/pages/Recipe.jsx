@@ -7,6 +7,7 @@ export default function Recipe(){
     const {getRecipeByid}=useRecipeContext()
     const [isEdited,setEditState]=useState(false)
     const currentRecipe=getRecipeByid(Number(recipeId))
+    console.log(recipeId)
 
     if (isEdited){
         return(<>
