@@ -238,6 +238,7 @@ header {
 
       img {
           max-height: 2rem;
+          aspect-ratio: 1;
           margin-right: 10px;
       }
 

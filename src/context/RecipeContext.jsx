@@ -66,7 +66,7 @@ export function RecipeProvider({children}){
         if (type==="up"){
         setIngredientList((prev) => prev.map((ing) => ing.id === id ? {...ing,quantity:ing.quantity + 1}: ing))}
         else{
-          setIngredientList((prev) => prev.map((ing) => ing.id === id ? ing.quantity !=0 ?{...ing,quantity:ing.quantity - 1 }: ing:ing))}
+          setIngredientList((prev) => prev.map((ing) => ing.id === id ? ing.quantity !=0 ?{...ing, quantity:ing.quantity - 1 }: ing:ing))}
       }
 
 
