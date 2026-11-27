@@ -34,7 +34,7 @@ function RecipeCard({ RecipeItem }) {
                     <h4>{RecipeItem.ingredients}</h4>
                     <p>{RecipeItem.desc}</p>
                 </div>
-                <Link to={`/Cookbook/recipe/${RecipeItem.id}`}></Link>
+                <a href={`/Cookbook/recipe/${RecipeItem.id}`}></a>
                 <img src={RecipeItem.img} alt="" />
             </li>
         </>
