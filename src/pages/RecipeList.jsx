@@ -4,13 +4,13 @@ import { useState } from "react"
 export default function CookBook() {
     const { recipeList } = useRecipeContext()
     const [filteredRecipes, setFiltered] = useState([])
-    const [selected, setSelected] = useState("tout")
+    const [filtered, setFilter] = useState(false)
 
 
     return (<>
 
-        <FilterRecipe setFiltered={setFiltered} setSelected={setSelected} selected={selected} />
-        {selected !== "tout" ? (
+        <FilterRecipe setFiltered={setFiltered} setFilter={setFilter} />
+        {filtered ? (
             <ul id="recipesList">
                 {filteredRecipes.map((recipe, ind) => (<RecipeCard key={`recipe${ind}`} RecipeItem={recipe} />))}
             </ul>
@@ -41,12 +41,24 @@ function RecipeCard({ RecipeItem }) {
     )
 }
 
-function FilterRecipe({ setFiltered, setSelected, selected }) {
-    const { filterRecipe } = useRecipeContext()
-    
+function FilterRecipe({ setFiltered, setFilter }) {
+    const { filterRecipe, searchRecipe } = useRecipeContext()
+    const [selected, setSelected] = useState("tout")
+
     const filterList = (category) => {
-        setSelected(category)
-        setFiltered(filterRecipe(category))
+        if (category == "tout") {
+            setFilter(false)
+            setSelected(category)
+        } else {
+            setFilter(true)
+            setSelected(category)
+            setFiltered(filterRecipe(category))
+        }
+    }
+    const search = (query) => {
+        setSelected("tout")
+        setFiltered(searchRecipe(query))
+        setFilter(true)
     }
 
 
@@ -54,6 +66,10 @@ function FilterRecipe({ setFiltered, setSelected, selected }) {
         <div id="filterdiv">
             <div id="mainfilters">
                 <div>
+                    <div>
+                        <label htmlFor="search-recipe">Search: </label>
+                        <input type="text" name="search-recipe" id="search-recipe" onChange={(e) => search(e.target.value)} />
+                    </div>
                     <label htmlFor="type">Type: </label>
                     <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
                         <option value="tout"> Tout </option>
@@ -63,7 +79,7 @@ function FilterRecipe({ setFiltered, setSelected, selected }) {
                     </select>
                 </div>
             </div>
-                {/* TODO 
+            {/* TODO 
                 <div>
                     <label htmlFor="nb-pers">Nombre de convives: </label>
                     <input type="number" min={1} max={20} value={2} onChange={() => pass} name="nb-pers" id="nb-pers" />

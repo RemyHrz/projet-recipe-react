@@ -4,11 +4,11 @@ import { useRecipeContext } from "../hooksCustom/useRecipeContext"
 export default function Fridge() {
     const { ingredientList } = useRecipeContext()
     const [filteredIngredients, setFiltered] = useState([])
-    const [selected,setSelected] = useState("tout")
+    const [filtered, setFilter] = useState(false)
 
     return (<>
-        <FilterIngr setFiltered={setFiltered} setSelected={setSelected} selected={selected}/>
-        {selected !=="tout"? (
+        <FilterIngr setFiltered={setFiltered} setFilter={setFilter}/>
+        {filtered? (
             <ul id="fridgeList">
                 {filteredIngredients.map((ing, ind) =>(<IngredientCard key={`ing${ind}`} ingredientItem={ing} />))}
             </ul>
@@ -23,18 +23,6 @@ export default function Fridge() {
 
 function IngredientCard({ ingredientItem }) {
     const { updateQuantity } = useRecipeContext()
-
-    // const [quantity, setQuantity] = useState(ingredientItem.quantity)
-
-    // const updateQuantityCard = (id,type) => {
-    //     if (type==="up"){
-    //         updateQuantity(Number(id), "up")
-    //         setQuantity((prev) => prev+1)}
-    //         else{
-    //             updateQuantity(Number(id), "down")
-    //             setQuantity((prev) => prev-1)}
-          
-    // }
 
     return (
         <>
@@ -57,12 +45,36 @@ function IngredientCard({ ingredientItem }) {
     )
 }
 
-function FilterIngr({ setFiltered,setSelected,selected }) {
-    const { filterIngredients } = useRecipeContext()
-    
+function FilterIngr({ setFiltered, setFilter }) {
+
+    const { filterIngredients,searchIngredients,checkStock } = useRecipeContext()
+
+    const [selected, setSelected] = useState("tout")
+    const [stock, setStock] = useState(1)
+
     const filterList = (category) => {
-        setSelected(category)
-        setFiltered(filterIngredients(category))
+        if (category == "tout") {
+            setFilter(false)
+            setSelected(category)
+        } else {
+            setFilter(true)
+            setSelected(category)
+            setFiltered(filterIngredients(category))
+        }
+    }
+
+    const search = (query) => {
+        setSelected("tout")
+        setFiltered(searchIngredients(query))
+        setFilter(true)
+        setStock(1)
+    }
+
+    const filterByStock = (quantity) => {
+        setSelected("tout")
+        setStock(quantity)
+        setFiltered(checkStock(quantity))
+        setFilter(true)
     }
 
     return (<>
@@ -70,8 +82,8 @@ function FilterIngr({ setFiltered,setSelected,selected }) {
         <div id="ingfilterdiv">
             <div id="ingfilters">
                 <div>
-                    <label htmlFor="filter-ing">Search: </label>
-                    <input type="text" name="filter-ing" id="filter-ing" />
+                    <label htmlFor="search-ing">Search: </label>
+                    <input type="text" name="search-ing" id="search-ing" onChange={(e) => search(e.target.value)} />
                 </div>
                 <div>
                     <label htmlFor="foodtype">Type d'aliment: </label>
@@ -85,7 +97,7 @@ function FilterIngr({ setFiltered,setSelected,selected }) {
                 </div>
                 <div>
                     <label htmlFor="ing-count">Stock: </label>
-                    <input type="number" min="0" defaultValue="1" name="ing-count" id="ing-count" />
+                    <input type="number" min="0" value={stock} name="ing-count" id="ing-count" onChange={(e) => filterByStock(Number(e.target.value))} />
                 </div>
             </div>
         </div >

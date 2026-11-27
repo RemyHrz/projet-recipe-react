@@ -1,4 +1,4 @@
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -14,35 +14,45 @@ body {
 
 header {
   nav {
-      background-color: var(--main-color);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    background-color: var(--main-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1%;
+    align-items: center;
+    color: lightskyblue;
+
+    a {
+      margin-right: 10px;
+      border: 2px solid lightskyblue;
+      background-color: inherit;
       padding: 1%;
-      align-items: center;
-      color: lightskyblue;
-      a {
-          margin-right: 10px;
-          border: 2px solid lightskyblue;
-          background-color: inherit;
-          padding: 1%;
-          border-radius: 10px;
-          font-weight: bolder;
-          text-decoration: none;
-          color: inherit;
-      };
+      border-radius: 10px;
+      font-weight: bolder;
+      text-decoration: none;
+      color: inherit;
+    }
 
-      h1 {
-          font-size: 150%;
-      };
+    ;
 
-      a:hover {
-          transform: scale(1.01, 1.01);
-          background-color: rgb(7, 34, 122);
-          color: rgb(151, 212, 250);
-          /* box-shadow: 0.5px 0.5px 0.5px 0.5px; */
-      };
-  };
+    h1 {
+      font-size: 150%;
+      margin: auto
+    }
+
+    ;
+
+    a:hover {
+      transform: scale(1.01, 1.01);
+      background-color: rgb(7, 34, 122);
+      color: rgb(151, 212, 250);
+      /* box-shadow: 0.5px 0.5px 0.5px 0.5px; */
+    }
+
+    ;
+  }
+
+  ;
 }
 
 #maindiv {
@@ -53,35 +63,61 @@ header {
   height: 85vh;
 }
 
-.recipeDetails{
-  padding:0% 10%;
-  margin-left:auto;
+.recipeDetails {
+  padding: 0% 10%;
+  margin: auto;
   width: fit-content;
-  h1{
-    text-align: center;
-    margin-bottom: 1rem;
-    max-width: fit-content;
-  };
 
-  .Description{
+  .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    button {
+      padding: 0.5%;
+      max-height: fit-content;
+    }
+
+    ;
+
+    h1 {
+      text-align: center;
+      max-width: fit-content;
+    }
+
+    ;
+  }
+
+  .Description {
     margin-top: 2%;
-    display:flex;
-    width: fit-content;
-    .recipeFields{
-      text-align:justify;
+    display: flex;
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    .recipeFields {
+      text-align: justify;
       display: flex;
       flex-direction: column;
       justify-content: space-around;
       margin-right: 2%;
-    };
-  };
-  p{
+    }
+
+    ;
+  }
+
+  ;
+
+  p {
     max-width: 100%;
     word-wrap: break-word;
   }
-  
-  .recipeImage{
-    max-height: 35vh;
+
+  .recipeImage {
+    max-height: 30vh;
+    max-width: 30%;
+    min-width: 350px;
+    flex-grow: 1;
   }
 }
 
@@ -93,13 +129,13 @@ header {
   align-items: center;
 
   div {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
   }
 
   button {
-      margin-right: 5px;
+    margin-right: 5px;
   }
 
 }
@@ -109,11 +145,11 @@ header {
   justify-content: center;
 
   div {
-      padding: 5px;
+    padding: 5px;
   }
 
   label {
-      margin-right: 5px;
+    margin-right: 5px;
   }
 }
 
@@ -141,41 +177,44 @@ header {
   height: 20vh;
 
   img {
-      align-self: flex-start;
-      height: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 0 6px 6px 0;
-      align-items: center;
-      border-left: inherit
+    align-self: flex-start;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0 6px 6px 0;
+    align-items: center;
+    border-left: inherit
   }
 
   ;
 
   div {
-      margin: 10px;
-      overflow: hidden;
-  };
-  h4{
-    margin:5px 0px;
+    margin: 10px;
+    overflow: hidden;
+  }
+
+  ;
+
+  h4 {
+    margin: 5px 0px;
   }
 
   p {
-      display: -webkit-box;
-      -webkit-line-clamp: 6;
-      -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
   }
 
   ;
 
   a::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 0;
-      left: 0;
-      text-decoration: none;
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    text-decoration: none;
   }
 }
 
@@ -195,7 +234,7 @@ header {
   flex-wrap: wrap;
 
   div {
-      margin-right: 10px;
+    margin-right: 10px;
   }
 }
 
@@ -225,61 +264,74 @@ header {
   justify-content: space-between;
 
   .fridgeCardLeft {
-      flex-basis: 75%;
-      padding: 1%;
-      align-items: center;
-      
-      h3 {
-          margin-right: 1%;
-          flex-grow: 1;
-          white-space: break-spaces;
-          word-break: break-word;
-      }
+    flex-basis: 75%;
+    padding: 1%;
+    align-items: center;
 
-      img {
-          max-height: 2rem;
-          aspect-ratio: 1;
-          margin-right: 10px;
-      }
+    h3 {
+      margin-right: 1%;
+      flex-grow: 1;
+      white-space: break-spaces;
+      word-break: break-word;
+    }
 
-      ;
+    img {
+      max-height: 2rem;
+      aspect-ratio: 1;
+      margin-right: 10px;
+    }
+
+    ;
   }
 
   .fridgeCardRight {
-      border: 1px solid rgba(0, 0, 0, 0.301);
-      border-radius: 6px;
-      justify-content: center;
-      padding: 0px 7px;
-      h4 {
-          padding: 1%;
-          margin: 0 10%;
-      };
-      button {
-          padding: 5px;
-          align-items: center;
-          border: none;
-          width: 2em;
-          height: 2em;
-          img {
-              max-height: 100%;
-              margin-right: 0;
-          };
-      };
-      .btnLeft{
-          border-radius: 5px 0px 0px 5px;
-          border-right: 1px solid rgba(0, 0, 0, 0.301);
-      };
-      .btnRight{
-          border-radius: 0px 5px 5px 0px;
-          border-left: 1px solid rgba(0, 0, 0, 0.301);
+    border: 1px solid rgba(0, 0, 0, 0.301);
+    border-radius: 6px;
+    justify-content: center;
+    padding: 0px 7px;
+
+    h4 {
+      padding: 1%;
+      margin: 0 10%;
+    }
+
+    ;
+
+    button {
+      padding: 5px;
+      align-items: center;
+      border: none;
+      width: 2em;
+      height: 2em;
+
+      img {
+        max-height: 100%;
+        margin-right: 0;
       }
+
+      ;
+    }
+
+    ;
+
+    .btnLeft {
+      border-radius: 5px 0px 0px 5px;
+      border-right: 1px solid rgba(0, 0, 0, 0.301);
+    }
+
+    ;
+
+    .btnRight {
+      border-radius: 0px 5px 5px 0px;
+      border-left: 1px solid rgba(0, 0, 0, 0.301);
+    }
   }
 
   div {
-      height: 90%;
-      display: flex;
-      align-items: center;
-      margin: 1%;
+    height: 90%;
+    display: flex;
+    align-items: center;
+    margin: 1%;
   }
 }
 
@@ -289,16 +341,51 @@ header {
   max-width: fit-content;
   margin: auto;
   text-align: center;
-  .field{
-    margin:10px;
+
+  .field {
+    margin: 10px;
     display: flex;
     flex-direction: column;
-    label{
+
+    label {
       margin-bottom: 5px;
     }
+
+    ;
   }
+
+  ;
 }
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+;
 
 .fridgeCard:hover {
   transform: scale(1.007, 1.007);
+}
+
+@media (max-width:900px) {
+.recipeDetails {
+  .Description {
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+
+    .recipeFields {
+      text-align: justify;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      margin-right: 2%;
+    }
+
+  }
+};
 }

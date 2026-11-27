@@ -16,20 +16,22 @@ export default function Recipe(){
     }
     return(<>
     <div className="recipeDetails">
-                <h1>{currentRecipe.title}</h1>
+        <div className="title">
+            <h1>{currentRecipe.title}</h1>
+            <button onClick={() => setEditState(true)}>Modifier La recette</button>
+        </div>
         <div className="Description">
+            <img src={currentRecipe.img} className="recipeImage"></img>
             <div className="recipeFields">
                 <h2>Temps de préparation {currentRecipe.time}</h2>
                 <h3> Ingrédients: {currentRecipe.ingredients}</h3>
                 <p>{currentRecipe.desc}</p>
 
             </div>
-            <img src={currentRecipe.img} className="recipeImage"></img>
         </div>
+        <h2>Instructions:</h2>
         <p>{currentRecipe.instructions}</p>
     </div>
-    {JSON.stringify(currentRecipe)}
-    <button onClick={() => setEditState(true)}>Modifier La recette</button>
     
     </>)
 }
@@ -58,8 +60,14 @@ function EditRecipe({setEditState,currentRecipe}){
             <label htmlFor="desc">Description</label>
             <textarea name="desc" id="desc" value={newRecipe.desc} onChange={(e) => setNewRecipe({...newRecipe,"desc": e.target.value })} ></textarea>
         </div>
-        <button >Modifier</button>
+        <div className="field">
+            <label htmlFor="instructions">Instructions</label>
+            <textarea name="instructions" id="instructions" value={newRecipe.instructions} onChange={(e) => setNewRecipe({...newRecipe,"instructions": e.target.value })} ></textarea>
+        </div>
+        <div className="buttons">
+            <button >Modifier</button>
         <button type="button" onClick={() => setEditState(false)} >Annuler</button>
+        </div>
     </form>
     
     

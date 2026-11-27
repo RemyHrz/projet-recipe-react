@@ -60,8 +60,14 @@ return (<>
             <label htmlFor="desc">Description</label>
             <textarea name="desc" id="desc" onChange={(e) => setRecipe({...recipe,"desc": e.target.value })} ></textarea>
         </div>
+        <div className="field">
+            <label htmlFor="instructions">Instructions</label>
+            <textarea name="instructions" id="instructions" onChange={(e) => setRecipe({...newRecipe,"instructions": e.target.value })} ></textarea>
+        </div>
+        <div className="buttons">
         <button type="button"  onClick={() => sendRecipe()}>Ajouter</button>
         <button type="button"  onClick={() => navigate("/")}>Annuler</button>
+        </div>
     </form>
 
 </>)
