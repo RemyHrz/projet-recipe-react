@@ -1,0 +1,265 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  --main-color: rgb(10, 37, 128);
+}
+
+header {
+  nav {
+      background-color: var(--main-color);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 1%;
+      align-items: center;
+      color: lightskyblue;
+      a {
+          margin-right: 10px;
+          border: 2px solid lightskyblue;
+          background-color: inherit;
+          padding: 1%;
+          border-radius: 10px;
+          font-weight: bolder;
+          text-decoration: none;
+          color: inherit;
+      };
+
+      h1 {
+          font-size: 150%;
+      };
+
+      a:hover {
+          transform: scale(1.01, 1.01);
+          background-color: rgb(7, 34, 122);
+          color: rgb(151, 212, 250);
+          /* box-shadow: 0.5px 0.5px 0.5px 0.5px; */
+      };
+  };
+}
+
+#maindiv {
+  /* background-image: url("forest.jpg"); */
+  background-position: center;
+  background-size: cover;
+  padding: 1% 1% 3%;
+  height: 85vh;
+}
+
+#filterdiv {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+
+  div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+  }
+
+  button {
+      margin-right: 5px;
+  }
+
+}
+
+#mainfilters {
+  display: flex;
+  justify-content: space-between;
+
+  div {
+      padding: 5px;
+  }
+
+  label {
+      margin-right: 5px;
+  }
+}
+
+#recipesList {
+  padding: 10px 10px 20px;
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  overflow-y: scroll;
+  height: 100%;
+}
+
+.recipeCard {
+  position: relative;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 7px;
+  display: flex;
+  justify-content: space-between;
+  margin: 1% 0.5% 2%;
+  flex-basis: 30%;
+  flex-grow: 1;
+  height: 20vh;
+
+  img {
+      align-self: flex-start;
+      max-height: 100%;
+      border-radius: 0 6px 6px 0;
+      align-items: center;
+      border-left: inherit
+  }
+
+  ;
+
+  div {
+      margin: 10px;
+  }
+
+  p {
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+  }
+
+  ;
+
+  a::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      text-decoration: none;
+  }
+}
+
+.recipeCard:hover {
+  transform: scale(1.007, 1.007);
+}
+
+
+#ingfilterdiv {
+  width: fit-content;
+  margin: 10px auto;
+}
+
+#ingfilters {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+
+  div {
+      margin-right: 10px;
+  }
+}
+
+#fridgeList {
+  padding: 10px 10px 20px;
+  display: flex;
+  justify-content: space-evenly;
+  list-style: none;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  overflow-y: scroll;
+  height: 100%;
+}
+
+.fridgeCard {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  padding: 1% 2% 1% 1%;
+  margin: 1%;
+  flex-basis: 20%;
+  flex-grow: 1;
+  min-width: 13rem;
+  height: fit-content;
+  justify-content: space-between;
+
+  .fridgeCardLeft {
+      flex-basis: 75%;
+      padding: 1%;
+      align-items: center;
+      
+      h3 {
+          margin-right: 1%;
+          flex-grow: 1;
+          white-space: break-spaces;
+          word-break: break-word;
+      }
+
+      img {
+          max-height: 2rem;
+          margin-right: 10px;
+      }
+
+      ;
+  }
+
+  .fridgeCardRight {
+      border: 1px solid rgba(0, 0, 0, 0.301);
+      border-radius: 6px;
+      justify-content: center;
+      padding: 0px 7px;
+      h4 {
+          padding: 1%;
+          margin: 0 10%;
+      };
+      button {
+          padding: 5px;
+          align-items: center;
+          border: none;
+          width: 2em;
+          height: 2em;
+          img {
+              max-height: 100%;
+              margin-right: 0;
+          };
+      };
+      .btnLeft{
+          border-radius: 5px 0px 0px 5px;
+          border-right: 1px solid rgba(0, 0, 0, 0.301);
+      };
+      .btnRight{
+          border-radius: 0px 5px 5px 0px;
+          border-left: 1px solid rgba(0, 0, 0, 0.301);
+      }
+  }
+
+  div {
+      height: 90%;
+      display: flex;
+      align-items: center;
+      margin: 1%;
+  }
+}
+
+
+.recipeform {
+  padding: 1rem;
+  max-width: fit-content;
+  margin: auto;
+  text-align: center;
+  .field{
+    margin:10px;
+    display: flex;
+    flex-direction: column;
+    label{
+      margin-bottom: 5px;
+    }
+  }
+}
+
+.fridgeCard:hover {
+  transform: scale(1.007, 1.007);
+}
