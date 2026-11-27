@@ -45,11 +45,11 @@ function IngredientCard({ ingredientItem }) {
                 </div>
                 <div className="fridgeCardRight">
                     <button className="btnLeft" onClick={() => updateQuantity(Number(ingredientItem.id), "down")}>
-                        <img src="src/assets/fluent--subtract-16-filled.svg" alt="" />
+                        <img src="/assets/fluent--subtract-16-filled.svg" alt="" />
                     </button>
                     <h4>{ingredientItem.quantity}</h4>
                     <button className="btnRight">
-                        <img src="src/assets/fluent--add-16-filled.svg" onClick={() => updateQuantity(Number(ingredientItem.id), "up")} alt="" />
+                        <img src="/assets/fluent--add-16-filled.svg" onClick={() => updateQuantity(Number(ingredientItem.id), "up")} alt="" />
                     </button>
                 </div>
             </li>

@@ -8,13 +8,13 @@ export const RecipeContext = createContext(null)
 
 export function RecipeProvider({children}){
 
-    const [recipeList, setRecipeList] = useState([{ "id": 1 ,"title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "src/assets/donburi.jpg" }])
+    const [recipeList, setRecipeList] = useState([{ "id": 1 ,"title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg" }])
     
     const [ingredientList, setIngredientList] = useState([{
-         "id":1,"name": "Banane","category":"fruit", "quantity": 1, "icon": "src/assets/food-icon-color/banana.svg" },
-    { "id":2,"name": "Courgette","category":"legume", "quantity": 3, "icon": "src/assets/food-icon-color/zucchini.svg" },
-    { "id":3,"name": "Côte de boeuf","category":"viande", "quantity": 2, "icon": "src/assets/food-icon-color/beef.svg" },
-    { "id":4,"name": "Huile d'olive","category":"condiment", "quantity": 5, "icon": "src/assets/food-icon-color/olive_oil.svg" }])  
+         "id":1,"name": "Banane","category":"fruit", "quantity": 1, "icon": "/assets/food-icon-color/banana.svg" },
+    { "id":2,"name": "Courgette","category":"legume", "quantity": 3, "icon": "/assets/food-icon-color/zucchini.svg" },
+    { "id":3,"name": "Côte de boeuf","category":"viande", "quantity": 2, "icon": "/assets/food-icon-color/beef.svg" },
+    { "id":4,"name": "Huile d'olive","category":"condiment", "quantity": 5, "icon": "/assets/food-icon-color/olive_oil.svg" }])  
   
     const getRecipes=() => {}
     const getRecipeByid=(id) => {
@@ -40,7 +40,7 @@ export function RecipeProvider({children}){
           "time":recipe.time,
           "ingredient":recipe.ingredients,
           "desc":recipe.desc,
-          "img":"src/assets/donburi.jpg",
+          "img":"/assets/donburi.jpg",
           "link": `/recipe${recipeList.length+1}`
         }
         setRecipeList((prev) => [...prev, newRecipe])
