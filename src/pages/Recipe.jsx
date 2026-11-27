@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { useRecipeContext } from "../hooksCustom/useRecipeContext"
 import { useState } from "react"
 
@@ -38,11 +38,16 @@ export default function Recipe(){
 
 function EditRecipe({setEditState,currentRecipe}){
     const [newRecipe, setNewRecipe] = useState(currentRecipe)
-    const {updateRecipe}=useRecipeContext()
+    const {updateRecipe,deleteRecipe}=useRecipeContext()
+    const navigate=useNavigate()
     const editRecipe = () =>{
         console.log(JSON.stringify(newRecipe))
         updateRecipe(currentRecipe.id,newRecipe)
         setEditState(false)
+    }
+    const deleteRecipeChild = () => {
+        deleteRecipe(currentRecipe.id)
+        navigate("/")
     }
 
     return(<>
@@ -67,6 +72,7 @@ function EditRecipe({setEditState,currentRecipe}){
         <div className="buttons">
             <button >Modifier</button>
         <button type="button" onClick={() => setEditState(false)} >Annuler</button>
+        <button type="button" onClick={() => deleteRecipeChild()} >Supprimer</button>
         </div>
     </form>
     

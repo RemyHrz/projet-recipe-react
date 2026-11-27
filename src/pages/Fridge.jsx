@@ -4,6 +4,7 @@ import { useRecipeContext } from "../hooksCustom/useRecipeContext"
 export default function Fridge() {
     const { ingredientList } = useRecipeContext()
     const [filteredIngredients, setFiltered] = useState([])
+
     const [filtered, setFilter] = useState(false)
 
     return (<>
@@ -14,7 +15,7 @@ export default function Fridge() {
             </ul>
             ) : (
             <ul id="fridgeList">
-                {ingredientList.map((ing, ind) => (<IngredientCard key={`ing${ind}`} ingredientItem={ing} />))}
+                {ingredientList.map((ing, ind) => ( ing.quantity!==0 ?<IngredientCard key={`ing${ind}`} ingredientItem={ing} />:<></>))}
             </ul>)
         }
 

@@ -29,7 +29,8 @@ export function RecipeProvider({ children }) {
     { "id": 1, "name": "Banane", "category": "fruit", "quantity": 1, "icon": "/assets/food-icon-color/banana.svg" },
     { "id": 2, "name": "Courgette", "category": "legume", "quantity": 3, "icon": "/assets/food-icon-color/zucchini.svg" },
     { "id": 3, "name": "Côte de boeuf", "category": "viande", "quantity": 2, "icon": "/assets/food-icon-color/beef.svg" },
-    { "id": 4, "name": "Huile d'olive", "category": "condiment", "quantity": 5, "icon": "/assets/food-icon-color/olive_oil.svg" }
+    { "id": 4, "name": "Huile d'olive", "category": "condiment", "quantity": 5, "icon": "/assets/food-icon-color/olive_oil.svg" },
+    { "id": 5, "name": "Champignon", "category": "legume", "quantity": 0, "icon": "/assets/food-icon-color/mushroom.svg" }
   ])
 
   const addRecipe = (recipe) => {
@@ -99,7 +100,7 @@ export function RecipeProvider({ children }) {
   }
 
   return (
-    <RecipeContext.Provider value={{ recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, updateRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
+    <RecipeContext.Provider value={{ recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
       {children}
     </RecipeContext.Provider>
   )
