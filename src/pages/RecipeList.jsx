@@ -52,8 +52,22 @@ function FilterRecipe({ setFiltered, setSelected, selected }) {
 
     return (<>
         <div id="filterdiv">
-            <button></button>
             <div id="mainfilters">
+                <div>
+                    <label htmlFor="type">Type: </label>
+                    <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
+                        <option value="tout"> Tout </option>
+                        <option value="entree"> Entrée </option>
+                        <option value="plat"> Plat </option>
+                        <option value="dessert"> Dessert </option>
+                    </select>
+                </div>
+            </div>
+                {/* TODO 
+                <div>
+                    <label htmlFor="nb-pers">Nombre de convives: </label>
+                    <input type="number" min={1} max={20} value={2} onChange={() => pass} name="nb-pers" id="nb-pers" />
+                </div>
                 <div>
                     <label htmlFor="tags">Tags: </label>
                     <select multiple size={1} name="tags" id="tags">
@@ -62,21 +76,6 @@ function FilterRecipe({ setFiltered, setSelected, selected }) {
                         <option value="sucré"> Sucré </option>
                         <option value="salé"> Salé </option>
                     </select>
-                </div>
-                <div>
-                    <label htmlFor="type">Type: </label>
-                    <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
-                        <option value="tout"> Tout </option>
-                        <option value="entrée"> Entrée </option>
-                        <option value="plat"> Plat </option>
-                        <option value="dessert"> Dessert </option>
-                    </select>
-                </div>
-                <div>
-                    <label htmlFor="nb-pers">Nombre de convives: </label>
-                    <input type="number" min={1} max={20} value={2} onChange={() => pass} name="nb-pers" id="nb-pers" />
-                </div>
-            </div>
             <div>
                 <button>Filtrer avec liste d'ingrédient</button>
                 <select multiple size={1} name="ingredient" id="ingredient">
@@ -86,6 +85,7 @@ function FilterRecipe({ setFiltered, setSelected, selected }) {
                     <option value="boeuf"> Boeuf </option>
                 </select>
             </div>
+                </div> */}
         </div>
     </>)
 }

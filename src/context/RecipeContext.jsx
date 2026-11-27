@@ -8,10 +8,13 @@ export const RecipeContext = createContext(null)
 
 export function RecipeProvider({children}){
 
-    const [recipeList, setRecipeList] = useState([{ "id": 1 ,"type":"plat","title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg" }])
+    const [recipeList, setRecipeList] = useState([
+      { "id": 1 ,"type":"plat","title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg","instructions":"Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
+      { "id": 2 ,"type":"entree","title": "Mini Brochettes Tomate Mozza", "time": "00:15", "ingredients": "tomate, mozza", "desc": "Mini brochette tomates mozarella avec pesto", "img": "assets/mini-brochettes-tomate-mozzarella-pesto.webp" },
+      { "id": 3 ,"type":"dessert","title": "Dessert de Pâque", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "Mousse au chocolat blanc avec crumble et copeaux de chocolat noir", "img": "/assets/dessert-de-paques.jpg" }])
     
-    const [ingredientList, setIngredientList] = useState([{
-         "id":1,"name": "Banane","category":"fruit", "quantity": 1, "icon": "/assets/food-icon-color/banana.svg" },
+    const [ingredientList, setIngredientList] = useState([
+      {"id":1,"name": "Banane","category":"fruit", "quantity": 1, "icon": "/assets/food-icon-color/banana.svg" },
     { "id":2,"name": "Courgette","category":"legume", "quantity": 3, "icon": "/assets/food-icon-color/zucchini.svg" },
     { "id":3,"name": "Côte de boeuf","category":"viande", "quantity": 2, "icon": "/assets/food-icon-color/beef.svg" },
     { "id":4,"name": "Huile d'olive","category":"condiment", "quantity": 5, "icon": "/assets/food-icon-color/olive_oil.svg" }])  

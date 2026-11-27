@@ -15,6 +15,19 @@ export default function Recipe(){
             </>)
     }
     return(<>
+    <div className="recipeDetails">
+                <h1>{currentRecipe.title}</h1>
+        <div className="Description">
+            <div className="recipeFields">
+                <h2>Temps de préparation {currentRecipe.time}</h2>
+                <h3> Ingrédients: {currentRecipe.ingredients}</h3>
+                <p>{currentRecipe.desc}</p>
+
+            </div>
+            <img src={currentRecipe.img} className="recipeImage"></img>
+        </div>
+        <p>{currentRecipe.instructions}</p>
+    </div>
     {JSON.stringify(currentRecipe)}
     <button onClick={() => setEditState(true)}>Modifier La recette</button>
     
