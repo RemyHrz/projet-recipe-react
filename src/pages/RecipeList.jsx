@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRecipeContext } from "../hooksCustom/useRecipeContext";
 import { useState } from "react"
 
@@ -32,9 +33,8 @@ function RecipeCard({ RecipeItem }) {
                     <h3>{RecipeItem.title}</h3>
                     <h4>{RecipeItem.time}</h4>
                     <h4>{RecipeItem.ingredients}</h4>
-                    <p>{RecipeItem.desc}</p>
                 </div>
-                <a href={`/Cookbook/recipe/${RecipeItem.id}`}></a>
+                <Link to={`/Cookbook/recipe/${RecipeItem.id}`}></Link>
                 <img src={RecipeItem.img} alt="" />
             </li>
         </>

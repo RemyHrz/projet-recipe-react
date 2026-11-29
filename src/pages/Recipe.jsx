@@ -18,7 +18,7 @@ export default function Recipe(){
     <div className="recipeDetails">
         <div className="title">
             <h1>{currentRecipe.title}</h1>
-            <button onClick={() => setEditState(true)}>Modifier La recette</button>
+            <button className="editBtn" onClick={() => setEditState(true)}><img src="/assets/material-symbols--edit-document.svg"></img></button>
         </div>
         <div className="Description">
             <img src={currentRecipe.img} className="recipeImage"></img>
