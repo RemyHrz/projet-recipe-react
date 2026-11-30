@@ -14,19 +14,22 @@ export function RecipeProvider({ children }) {
   const includeString = (str, query) => {
     const nameLC = normalizeString(str)
     const queryLC = normalizeString(query)
+    
     if (nameLC.includes(queryLC)) {
       return true
     }
   }
 
   const durationToString = (recipeDuration) => {
-    const timeStart=Temporal.Instant.from(`2026-01-28 00:00:00.300000+00`)
-    const time=Temporal.Instant.from(`2026-01-28 ${recipeDuration}:00.300000+00`)
-    const duration = timeStart.until(time).round({largestUnit: 'hour',smallestUnit: 'second'});
-    if (duration.hours){
-    return `${duration.hours}h${duration.minutes}`}
+    const timeStart = Temporal.Instant.from(`2026-01-28 00:00:00.300000+00`)
+    const time = Temporal.Instant.from(`2026-01-28 ${recipeDuration}:00.300000+00`)
+    const duration = timeStart.until(time).round({ largestUnit: 'hour', smallestUnit: 'second' });
+
+    if (duration.hours) {
+      return `${duration.hours}h${duration.minutes}`
+    }
     else {
-      return`${duration.minutes} min`
+      return `${duration.minutes} min`
     }
 
   }
@@ -35,7 +38,7 @@ export function RecipeProvider({ children }) {
     { "id": 1, "type": "plat", "title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 2, "type": "entree", "title": "Mini Brochettes Tomate Mozza", "time": "00:15", "ingredients": "tomate, mozza", "desc": "Mini brochette tomates mozarella avec pesto", "img": "/assets/mini-brochettes-tomate-mozzarella-pesto.webp", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 3, "type": "dessert", "title": "Dessert de Pâque", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "Mousse au chocolat blanc avec crumble et copeaux de chocolat noir", "img": "/assets/dessert-de-paques.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
-  { "id": 4, "type": "plat", "title": "Ramen", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/ramen.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
+    { "id": 4, "type": "plat", "title": "Ramen", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/ramen.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 5, "type": "entree", "title": "Soupe potiron", "time": "00:15", "ingredients": "tomate, mozza", "desc": "soupe potiron", "img": "/assets/soupe.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 6, "type": "dessert", "title": "Moelleux au chocolat", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "moelleux chocolat", "img": "/assets/moelleux_chocolat.webp", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" }
   ])
@@ -72,31 +75,31 @@ export function RecipeProvider({ children }) {
     return recipeList[index]
   }
 
-  const searchRecipe = (query,recipeListToFilter=recipeList) => {
+  const searchRecipe = (query, recipeListToFilter = recipeList) => {
     const matchingRecipes = recipeListToFilter.filter((r) => includeString((r["title"]), query))
     return matchingRecipes
   }
 
-  const filterRecipe = (type,recipeListToFilter=recipeList) => {
+  const filterRecipe = (type, recipeListToFilter = recipeList) => {
     const filteredRecipes = recipeListToFilter.filter((r) => r["type"] === type)
     return filteredRecipes
   }
 
   const FilterRecipeMulti = (filters) => {
     let filteredRecipes = recipeList
-    for (const key in filters){
-      if (!filters[key]){
+    for (const key in filters) {
+      if (!filters[key]) {
         continue
       }
-      if (key==="title"){
-        filteredRecipes=searchRecipe(filters["title"],filteredRecipes)
-      }else if (key==="type"){
-        if (filters[key]==="tout"){
+      if (key === "title") {
+        filteredRecipes = searchRecipe(filters["title"], filteredRecipes)
+      } else if (key === "type") {
+        if (filters[key] === "tout") {
           return filteredRecipes
         }
-        filteredRecipes=filterRecipe(filters["type"],filteredRecipes)
+        filteredRecipes = filterRecipe(filters["type"], filteredRecipes)
       }
-      }
+    }
     return filteredRecipes
   }
 
@@ -131,7 +134,7 @@ export function RecipeProvider({ children }) {
   }
 
   const checkStock = (quantity) => {
-    const matchingQuantities = ingredientList.filter((i) => quantity ===0 ? i.quantity===0 : i.quantity>=quantity)
+    const matchingQuantities = ingredientList.filter((i) => quantity === 0 ? i.quantity === 0 : i.quantity >= quantity)
     return matchingQuantities
   }
 
@@ -145,7 +148,7 @@ export function RecipeProvider({ children }) {
   }
 
   return (
-    <RecipeContext.Provider value={{durationToString, recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe,FilterRecipeMulti, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
+    <RecipeContext.Provider value={{ durationToString, recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, FilterRecipeMulti, updateRecipe, deleteRecipe, ingredientList, searchIngredients, filterIngredients, checkStock, addIngredient, updateQuantity }}>
       {children}
     </RecipeContext.Provider>
   )

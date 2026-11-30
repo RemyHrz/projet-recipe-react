@@ -1,10 +1,10 @@
 import { useContext } from "react";
 import { RecipeContext } from "../context/RecipeContext";
 
-export function useRecipeContext(){
-    const context= useContext(RecipeContext)
+export function useRecipeContext() {
+    const context = useContext(RecipeContext)
 
-    if (!context){
+    if (!context) {
         throw new Error("No context")
     }
     return context

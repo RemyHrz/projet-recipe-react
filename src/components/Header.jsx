@@ -2,12 +2,12 @@ import { Link } from "react-router-dom"
 import { useLocation } from "react-router-dom"
 
 export default function Header() {
-
     let currentPage = useLocation().pathname.replace("/", "")
+
     if (currentPage === "") {
         currentPage = "Cookbook"
-    }else if(currentPage.includes("Cookbook/")){
-        currentPage= "Recipe"
+    } else if (currentPage.includes("Cookbook/")) {
+        currentPage = "Recipe"
 
     }
 
@@ -27,12 +27,17 @@ export default function Header() {
     return (
         <>
             <header>
-                <nav>
-
+                <nav id="navDesktop">
                     <Link to={navLinks.leftpage}>{navLinks.left}</Link>
                     <h1> Gestionnaire de recettes</h1>
                     <Link to={navLinks.rightpage}>{navLinks.right}</Link>
-
+                </nav>
+                <nav id="navMobile">
+                    <h1> Gestionnaire de recettes</h1>
+                    <span>
+                    <Link to={navLinks.leftpage}>{navLinks.left}</Link>
+                    <Link to={navLinks.rightpage}>{navLinks.right}</Link>
+                    </span>
                 </nav>
             </header>
         </>)

@@ -4,18 +4,17 @@ import { useRecipeContext } from "../hooksCustom/useRecipeContext"
 export default function Fridge() {
     const { ingredientList } = useRecipeContext()
     const [filteredIngredients, setFiltered] = useState([])
-
     const [filtered, setFilter] = useState(false)
 
     return (<>
-        <FilterIngr setFiltered={setFiltered} setFilter={setFilter}/>
-        {filtered? (
+        <FilterIngr setFiltered={setFiltered} setFilter={setFilter} />
+        {filtered ? (
             <ul id="fridgeList">
-                {filteredIngredients.map((ing, ind) =>(<IngredientCard key={`ing${ind}`} ingredientItem={ing} />))}
+                {filteredIngredients.map((ing, ind) => (<IngredientCard key={`ing${ind}`} ingredientItem={ing} />))}
             </ul>
-            ) : (
+        ) : (
             <ul id="fridgeList">
-                {ingredientList.map((ing, ind) => ( ing.quantity!==0 ?<IngredientCard key={`ing${ind}`} ingredientItem={ing} />:<></>))}
+                {ingredientList.map((ing, ind) => (ing.quantity !== 0 ? <IngredientCard key={`ing${ind}`} ingredientItem={ing} /> : <></>))}
             </ul>)
         }
 
@@ -37,7 +36,7 @@ function IngredientCard({ ingredientItem }) {
                         <img src="/assets/fluent--subtract-16-filled.svg" alt="" />
                     </button>
                     <div className="quantityDiv">
-                    <span>{ingredientItem.quantity}</span>
+                        <h4>{ingredientItem.quantity}</h4>
                     </div>
                     <button className="btnRight">
                         <img src="/assets/fluent--add-16-filled.svg" onClick={() => updateQuantity(Number(ingredientItem.id), "up")} alt="" />
@@ -50,8 +49,7 @@ function IngredientCard({ ingredientItem }) {
 
 function FilterIngr({ setFiltered, setFilter }) {
 
-    const { filterIngredients,searchIngredients,checkStock } = useRecipeContext()
-
+    const { filterIngredients, searchIngredients, checkStock } = useRecipeContext()
     const [selected, setSelected] = useState("tout")
     const [stock, setStock] = useState(1)
 

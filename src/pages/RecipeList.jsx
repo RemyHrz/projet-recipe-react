@@ -7,7 +7,6 @@ export default function CookBook() {
     const [filteredRecipes, setFiltered] = useState([])
     const [filtered, setFilter] = useState(false)
 
-
     return (<>
 
         <FilterRecipe setFiltered={setFiltered} setFilter={setFilter} />
@@ -87,16 +86,16 @@ function FilterRecipe({ setFiltered, setFilter }) {
                         <input type="text" name="search-recipe" value={filters.title} id="search-recipe" onChange={(e) => search(e.target.value)} />
                     </div>
                     <div>
-                    <label htmlFor="type">Type: </label>
-                    <select size={1} value={filters.type} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
-                        <option value="tout"> Tout </option>
-                        <option value="entree"> Entrée </option>
-                        <option value="plat"> Plat </option>
-                        <option value="dessert"> Dessert </option>
-                    </select>
+                        <label htmlFor="type">Type: </label>
+                        <select size={1} value={filters.type} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
+                            <option value="tout"> Tout </option>
+                            <option value="entree"> Entrée </option>
+                            <option value="plat"> Plat </option>
+                            <option value="dessert"> Dessert </option>
+                        </select>
                     </div>
                     <div>
-                        <button onClick={() => {setFilter(false);setFilters({ "title": "", "type": "tout" })}}>Reset</button>
+                        <button onClick={() => { setFilter(false); setFilters({ "title": "", "type": "tout" }) }}>Reset</button>
                     </div>
                 </div>
             </div>

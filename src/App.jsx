@@ -10,7 +10,7 @@ import Recipe from './pages/Recipe'
 import { RecipeProvider } from './context/RecipeContext'
 
 function App() {
-  
+
   return (
     <>
       <RecipeProvider>
@@ -22,7 +22,7 @@ function App() {
               <Route path="" element={<CookBook />} />
               <Route path="Cookbook/Recipe/:recipeId" element={<Recipe />} />
               <Route path="Frigo" element={<Fridge />} />
-              <Route path="AddRecipe" element={<AddRecipe/>} />
+              <Route path="AddRecipe" element={<AddRecipe />} />
               <Route path="AddIngredient" element={<AddIngredient />} />
             </Routes>
           </div>
