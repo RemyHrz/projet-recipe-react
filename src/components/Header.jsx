@@ -34,10 +34,10 @@ export default function Header() {
                 </nav>
                 <nav id="navMobile">
                     <h1> Gestionnaire de recettes</h1>
-                    <span>
+                    <div className="navLinks">
                     <Link to={navLinks.leftpage}>{navLinks.left}</Link>
                     <Link to={navLinks.rightpage}>{navLinks.right}</Link>
-                    </span>
+                    </div>
                 </nav>
             </header>
         </>)

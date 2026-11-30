@@ -12,8 +12,8 @@ body {
   --main-color: rgb(10, 37, 128);
 }
 
-#navMobile{
-  display:none
+#navMobile {
+  display: none
 }
 
 #navDesktop {
@@ -30,7 +30,7 @@ body {
     border: 2px solid lightskyblue;
     background-color: inherit;
     padding: 0.5%;
-    border-radius: 10px;
+    border-radius: 7px;
     font-weight: bolder;
     text-decoration: none;
     color: inherit;
@@ -49,16 +49,12 @@ body {
     transform: scale(1.01, 1.01);
     background-color: rgb(7, 34, 122);
     color: rgb(151, 212, 250);
-    /* box-shadow: 0.5px 0.5px 0.5px 0.5px; */
   }
 
   ;
 }
 
-
-
 #maindiv {
-  /* background-image: url("forest.jpg"); */
   background-position: center;
   background-size: cover;
   padding: 1% 1% 3%;
@@ -120,10 +116,13 @@ body {
 #filterdiv {
   padding: 10px;
   display: flex;
+  gap: 15px;
   flex-wrap: wrap;
-  justify-content: space-evenly;
+  justify-content: center;
   align-items: center;
-
+  label{
+    margin-right: 5px;
+  }
   div {
     display: flex;
     flex-wrap: wrap;
@@ -136,18 +135,6 @@ body {
 
 }
 
-#mainfilters {
-  display: flex;
-  justify-content: center;
-
-  div {
-    padding: 5px;
-  }
-
-  label {
-    margin-right: 5px;
-  }
-}
 
 #recipesList {
   padding: 10px 10px 20px;
@@ -416,8 +403,21 @@ button {
   ;
 
   .recipeCard {
+    flex-basis: 45%;
+
+    div {
+      margin: 5px 5px 5px 7px;
+    }
+
     h4 {
-      margin: 3px 0px;
+      margin: 2px 0px;
+      font-size: 0.9em;
+    }
+
+    ;
+
+    h3 {
+      font-size: 1.1em;
     }
   }
 
@@ -426,21 +426,32 @@ button {
   #recipesList {
     display: flex;
     justify-content: space-around;
-  };
-  #navDesktop{
-    display:none
-  };
+  }
+
+  ;
+
+  #navDesktop {
+    display: none
+  }
+
+  ;
 
   #navMobile {
     display: block;
     background-color: var(--main-color);
     text-align: center;
-    padding: 2%;
+    padding: 1%;
     align-items: center;
     color: lightskyblue;
-  
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     a {
-      margin: 10px 20px;
+      margin: 5px;
       border: 2px solid lightskyblue;
       background-color: inherit;
       padding: 1%;
@@ -449,20 +460,49 @@ button {
       text-decoration: none;
       color: inherit;
     }
-  
+
     ;
-  
+
     h1 {
       font-size: 150%;
-      margin-bottom: 10px;
     }
+
     ;
+
     a:hover {
       transform: scale(1.01, 1.01);
       background-color: rgb(7, 34, 122);
       color: rgb(151, 212, 250);
     }
-  
+
     ;
+  }
+
+  ;
+
+  #maindiv {
+    height: 77vh;
+  }
+}
+
+@media (max-width:650px) {
+  .recipeCard {
+    flex-basis: 80%;
+  }
+
+  ;
+
+  #maindiv {
+    height: 66vh;
+  };
+
+  #ingfilters {
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+  
+    div {
+      margin-right: 10px;
+    }
   }
 }

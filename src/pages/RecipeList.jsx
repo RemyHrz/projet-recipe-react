@@ -79,8 +79,6 @@ function FilterRecipe({ setFiltered, setFilter }) {
 
     return (<>
         <div id="filterdiv">
-            <div id="mainfilters">
-                <div>
                     <div>
                         <label htmlFor="search-recipe">Search: </label>
                         <input type="text" name="search-recipe" value={filters.title} id="search-recipe" onChange={(e) => search(e.target.value)} />
@@ -97,8 +95,6 @@ function FilterRecipe({ setFiltered, setFilter }) {
                     <div>
                         <button onClick={() => { setFilter(false); setFilters({ "title": "", "type": "tout" }) }}>Reset</button>
                     </div>
-                </div>
-            </div>
             {/* TODO 
                 <div>
                     <label htmlFor="nb-pers">Nombre de convives: </label>
