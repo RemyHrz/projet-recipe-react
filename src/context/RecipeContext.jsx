@@ -34,7 +34,10 @@ export function RecipeProvider({ children }) {
   const [recipeList, setRecipeList] = useState([
     { "id": 1, "type": "plat", "title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 2, "type": "entree", "title": "Mini Brochettes Tomate Mozza", "time": "00:15", "ingredients": "tomate, mozza", "desc": "Mini brochette tomates mozarella avec pesto", "img": "/assets/mini-brochettes-tomate-mozzarella-pesto.webp", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
-    { "id": 3, "type": "dessert", "title": "Dessert de Pâque", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "Mousse au chocolat blanc avec crumble et copeaux de chocolat noir", "img": "/assets/dessert-de-paques.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" }
+    { "id": 3, "type": "dessert", "title": "Dessert de Pâque", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "Mousse au chocolat blanc avec crumble et copeaux de chocolat noir", "img": "/assets/dessert-de-paques.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
+  { "id": 4, "type": "plat", "title": "Ramen", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/ramen.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
+    { "id": 5, "type": "entree", "title": "Soupe potiron", "time": "00:15", "ingredients": "tomate, mozza", "desc": "soupe potiron", "img": "/assets/soupe.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
+    { "id": 6, "type": "dessert", "title": "Moelleux au chocolat", "time": "00:50", "ingredients": "oeuf , chocolat", "desc": "moelleux chocolat", "img": "/assets/moelleux_chocolat.webp", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" }
   ])
 
   const [ingredientList, setIngredientList] = useState([
@@ -42,7 +45,12 @@ export function RecipeProvider({ children }) {
     { "id": 2, "name": "Courgette", "category": "legume", "quantity": 3, "icon": "/assets/food-icon-color/zucchini.svg" },
     { "id": 3, "name": "Côte de boeuf", "category": "viande", "quantity": 2, "icon": "/assets/food-icon-color/beef.svg" },
     { "id": 4, "name": "Huile d'olive", "category": "condiment", "quantity": 5, "icon": "/assets/food-icon-color/olive_oil.svg" },
-    { "id": 5, "name": "Champignon", "category": "legume", "quantity": 0, "icon": "/assets/food-icon-color/mushroom.svg" }
+    { "id": 5, "name": "Champignon", "category": "legume", "quantity": 0, "icon": "/assets/food-icon-color/mushroom.svg" },
+    { "id": 6, "name": "Pomme", "category": "fruit", "quantity": 0, "icon": "/assets/food-icon-color/apple.svg" },
+    { "id": 7, "name": "Carotte", "category": "legume", "quantity": 3, "icon": "/assets/food-icon-color/carrot.svg" },
+    { "id": 8, "name": "Côte d'agneau", "category": "viande", "quantity": 2, "icon": "/assets/food-icon-color/lamb.svg" },
+    { "id": 9, "name": "Sirop d'érable", "category": "condiment", "quantity": 6, "icon": "/assets/food-icon-color/maple_syrup.svg" },
+    { "id": 10, "name": "Romarin", "category": "condiment", "quantity": 0, "icon": "/assets/food-icon-color/rosemary.svg" }
   ])
 
   const addRecipe = (recipe) => {
@@ -77,12 +85,15 @@ export function RecipeProvider({ children }) {
   const FilterRecipeMulti = (filters) => {
     let filteredRecipes = recipeList
     for (const key in filters){
-      if (filters[key]){
+      if (!filters[key]){
         continue
       }
       if (key==="title"){
         filteredRecipes=searchRecipe(filters["title"],filteredRecipes)
       }else if (key==="type"){
+        if (filters[key]==="tout"){
+          return filteredRecipes
+        }
         filteredRecipes=filterRecipe(filters["type"],filteredRecipes)
       }
       }

@@ -44,31 +44,38 @@ function RecipeCard({ RecipeItem }) {
 
 function FilterRecipe({ setFiltered, setFilter }) {
     const { FilterRecipeMulti } = useRecipeContext()
-    const [selected, setSelected] = useState("tout")
-    const [filters, setFilters] = useState({})
+    const [filters, setFilters] = useState({ "title": "", "type": "tout" })
 
-    const filterList = (category) => {
-        if (category === "tout") {
-            setFilters({ ...filters, "category": "" })
-        } else {
+    const filterList = (type) => {
+        let newFilters = filters
+        if (type != "tout") {
+            newFilters.type = type
+            setFilters(newFilters)
+            setFiltered(FilterRecipeMulti(newFilters))
             setFilter(true)
-            setSelected(category)
-            setFilters({ ...filters, "category": category })
-            setFiltered(FilterRecipeMulti(filters))
+        } else {
+            newFilters.type = ""
+            setFilters(newFilters)
+            setFiltered(FilterRecipeMulti(newFilters))
         }
     }
 
     const search = (query) => {
-        console.log(query)
-        if (query.trim()!=""){
-        setFilter(true)
-        setFilters({ ...filters, "title": query })
-        setFiltered(FilterRecipeMulti(filters))
-    }else{
-        setFilters({ ...filters, "title": query })
-        setFilter(false)
+        const trimedQuery = query.trim()
+        let newFilters = filters
+        newFilters.title = query
+        if (trimedQuery) {
+            setFilters(newFilters)
+            setFiltered(FilterRecipeMulti(newFilters))
+            setFilter(true)
+        } else {
+            console.log("else")
+            setFilters(newFilters)
+            setFiltered(FilterRecipeMulti(newFilters))
+        }
     }
-    }
+
+
 
 
     return (<>
@@ -77,17 +84,20 @@ function FilterRecipe({ setFiltered, setFilter }) {
                 <div>
                     <div>
                         <label htmlFor="search-recipe">Search: </label>
-                        {/* <input type="text" name="search-recipe" id="search-recipe" onChange={(e) => search(e.target.value)} /> */}
-                        <input type="text" name="search-recipe" id="search-recipe" onChange={(e) => search(e.target.value)} />
+                        <input type="text" name="search-recipe" value={filters.title} id="search-recipe" onChange={(e) => search(e.target.value)} />
                     </div>
+                    <div>
                     <label htmlFor="type">Type: </label>
-                    {/* <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}> */}
-                    <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
+                    <select size={1} value={filters.type} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
                         <option value="tout"> Tout </option>
                         <option value="entree"> Entrée </option>
                         <option value="plat"> Plat </option>
                         <option value="dessert"> Dessert </option>
                     </select>
+                    </div>
+                    <div>
+                        <button onClick={() => {setFilter(false);setFilters({ "title": "", "type": "tout" })}}>Reset</button>
+                    </div>
                 </div>
             </div>
             {/* TODO 
