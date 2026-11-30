@@ -3,7 +3,7 @@ import { useRecipeContext } from "../hooksCustom/useRecipeContext";
 import { useState } from "react"
 
 export default function CookBook() {
-    const { recipeList} = useRecipeContext()
+    const { recipeList } = useRecipeContext()
     const [filteredRecipes, setFiltered] = useState([])
     const [filtered, setFilter] = useState(false)
 
@@ -25,7 +25,7 @@ export default function CookBook() {
 }
 
 function RecipeCard({ RecipeItem }) {
-    const {durationToString} = useRecipeContext()
+    const { durationToString } = useRecipeContext()
     return (
         <>
 
@@ -43,23 +43,31 @@ function RecipeCard({ RecipeItem }) {
 }
 
 function FilterRecipe({ setFiltered, setFilter }) {
-    const { filterRecipe, searchRecipe } = useRecipeContext()
+    const { FilterRecipeMulti } = useRecipeContext()
     const [selected, setSelected] = useState("tout")
+    const [filters, setFilters] = useState({})
 
     const filterList = (category) => {
-        if (category == "tout") {
-            setFilter(false)
-            setSelected(category)
+        if (category === "tout") {
+            setFilters({ ...filters, "category": "" })
         } else {
             setFilter(true)
             setSelected(category)
-            setFiltered(filterRecipe(category))
+            setFilters({ ...filters, "category": category })
+            setFiltered(FilterRecipeMulti(filters))
         }
     }
+
     const search = (query) => {
-        setSelected("tout")
-        setFiltered(searchRecipe(query))
+        console.log(query)
+        if (query.trim()!=""){
         setFilter(true)
+        setFilters({ ...filters, "title": query })
+        setFiltered(FilterRecipeMulti(filters))
+    }else{
+        setFilters({ ...filters, "title": query })
+        setFilter(false)
+    }
     }
 
 
@@ -69,9 +77,11 @@ function FilterRecipe({ setFiltered, setFilter }) {
                 <div>
                     <div>
                         <label htmlFor="search-recipe">Search: </label>
+                        {/* <input type="text" name="search-recipe" id="search-recipe" onChange={(e) => search(e.target.value)} /> */}
                         <input type="text" name="search-recipe" id="search-recipe" onChange={(e) => search(e.target.value)} />
                     </div>
                     <label htmlFor="type">Type: </label>
+                    {/* <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}> */}
                     <select size={1} value={selected} name="type" id="type" onChange={(e) => filterList(e.target.value)}>
                         <option value="tout"> Tout </option>
                         <option value="entree"> Entrée </option>

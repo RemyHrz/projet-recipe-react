@@ -24,7 +24,6 @@ export function RecipeProvider({ children }) {
     const time=Temporal.Instant.from(`2026-01-28 ${recipeDuration}:00.300000+00`)
     const duration = timeStart.until(time).round({largestUnit: 'hour',smallestUnit: 'second'});
     if (duration.hours){
-      console.log("coucou")
     return `${duration.hours}h${duration.minutes}`}
     else {
       return`${duration.minutes} min`
@@ -65,13 +64,28 @@ export function RecipeProvider({ children }) {
     return recipeList[index]
   }
 
-  const searchRecipe = (query) => {
-    const matchingRecipes = recipeList.filter((r) => includeString((r["title"]), query))
+  const searchRecipe = (query,recipeListToFilter=recipeList) => {
+    const matchingRecipes = recipeListToFilter.filter((r) => includeString((r["title"]), query))
     return matchingRecipes
   }
 
-  const filterRecipe = (type) => {
-    const filteredRecipes = recipeList.filter((r) => r["type"] === type)
+  const filterRecipe = (type,recipeListToFilter=recipeList) => {
+    const filteredRecipes = recipeListToFilter.filter((r) => r["type"] === type)
+    return filteredRecipes
+  }
+
+  const FilterRecipeMulti = (filters) => {
+    let filteredRecipes = recipeList
+    for (const key in filters){
+      if (filters[key]){
+        continue
+      }
+      if (key==="title"){
+        filteredRecipes=searchRecipe(filters["title"],filteredRecipes)
+      }else if (key==="type"){
+        filteredRecipes=filterRecipe(filters["type"],filteredRecipes)
+      }
+      }
     return filteredRecipes
   }
 
@@ -120,7 +134,7 @@ export function RecipeProvider({ children }) {
   }
 
   return (
-    <RecipeContext.Provider value={{durationToString, recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
+    <RecipeContext.Provider value={{durationToString, recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe,FilterRecipeMulti, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
       {children}
     </RecipeContext.Provider>
   )
