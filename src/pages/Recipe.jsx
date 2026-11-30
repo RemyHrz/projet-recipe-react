@@ -4,10 +4,9 @@ import { useState } from "react"
 
 export default function Recipe(){
     const {recipeId}= useParams()
-    const {getRecipeByid}=useRecipeContext()
+    const {getRecipeByid,durationToString}=useRecipeContext()
     const [isEdited,setEditState]=useState(false)
     const currentRecipe=getRecipeByid(Number(recipeId))
-    console.log(recipeId)
 
     if (isEdited){
         return(<>
@@ -23,7 +22,7 @@ export default function Recipe(){
         <div className="Description">
             <img src={currentRecipe.img} className="recipeImage"></img>
             <div className="recipeFields">
-                <h2>Temps de préparation {currentRecipe.time}</h2>
+                <h2>Temps de préparation {durationToString(currentRecipe.time)}</h2>
                 <h3> Ingrédients: {currentRecipe.ingredients}</h3>
                 <p>{currentRecipe.desc}</p>
 

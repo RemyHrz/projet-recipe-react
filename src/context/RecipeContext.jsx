@@ -19,6 +19,19 @@ export function RecipeProvider({ children }) {
     }
   }
 
+  const durationToString = (recipeDuration) => {
+    const timeStart=Temporal.Instant.from(`2026-01-28 00:00:00.300000+00`)
+    const time=Temporal.Instant.from(`2026-01-28 ${recipeDuration}:00.300000+00`)
+    const duration = timeStart.until(time).round({largestUnit: 'hour',smallestUnit: 'second'});
+    if (duration.hours){
+      console.log("coucou")
+    return `${duration.hours}h${duration.minutes}`}
+    else {
+      return`${duration.minutes} min`
+    }
+
+  }
+
   const [recipeList, setRecipeList] = useState([
     { "id": 1, "type": "plat", "title": "Egg donburi", "time": "01:15", "ingredients": "oeuf , riz", "desc": "Bol de riz avec légumes et oeuf", "img": "/assets/donburi.jpg", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
     { "id": 2, "type": "entree", "title": "Mini Brochettes Tomate Mozza", "time": "00:15", "ingredients": "tomate, mozza", "desc": "Mini brochette tomates mozarella avec pesto", "img": "/assets/mini-brochettes-tomate-mozzarella-pesto.webp", "instructions": "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magnam voluptatibus incidunt ullam provident, deleniti fuga delectus cum modi autem velit sapiente molestias distinctio aut accusantium hic minus quaerat facilis alias!" },
@@ -72,7 +85,14 @@ export function RecipeProvider({ children }) {
   }
 
   const addIngredient = (ingredient) => {
-    setIngredientList((prev) => [...prev, ingredient])
+    const newIngredient = {
+      "id": ingredientList[ingredientList.length - 1].id + 1,
+      "name": ingredient.name,
+      "category": ingredient.category,
+      "quantity": ingredient.quantity,
+      "icon": ingredient.icon,
+    }
+    setIngredientList((prev) => [...prev, newIngredient])
   }
 
   const filterIngredients = (category) => {
@@ -100,7 +120,7 @@ export function RecipeProvider({ children }) {
   }
 
   return (
-    <RecipeContext.Provider value={{ recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
+    <RecipeContext.Provider value={{durationToString, recipeList, addRecipe, getRecipeByid, searchRecipe, filterRecipe, updateRecipe,deleteRecipe, ingredientList, searchIngredients, filterIngredients,checkStock, addIngredient, updateQuantity }}>
       {children}
     </RecipeContext.Provider>
   )

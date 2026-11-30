@@ -36,7 +36,9 @@ function IngredientCard({ ingredientItem }) {
                     <button className="btnLeft" onClick={() => updateQuantity(Number(ingredientItem.id), "down")}>
                         <img src="/assets/fluent--subtract-16-filled.svg" alt="" />
                     </button>
-                    <h4>{ingredientItem.quantity}</h4>
+                    <div className="quantityDiv">
+                    <span>{ingredientItem.quantity}</span>
+                    </div>
                     <button className="btnRight">
                         <img src="/assets/fluent--add-16-filled.svg" onClick={() => updateQuantity(Number(ingredientItem.id), "up")} alt="" />
                     </button>

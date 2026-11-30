@@ -3,7 +3,7 @@ import { useRecipeContext } from "../hooksCustom/useRecipeContext";
 import { useState } from "react"
 
 export default function CookBook() {
-    const { recipeList } = useRecipeContext()
+    const { recipeList} = useRecipeContext()
     const [filteredRecipes, setFiltered] = useState([])
     const [filtered, setFilter] = useState(false)
 
@@ -25,13 +25,14 @@ export default function CookBook() {
 }
 
 function RecipeCard({ RecipeItem }) {
+    const {durationToString} = useRecipeContext()
     return (
         <>
 
             <li className="recipeCard">
                 <div>
                     <h3>{RecipeItem.title}</h3>
-                    <h4>{RecipeItem.time}</h4>
+                    <h4>{durationToString(RecipeItem.time)}</h4>
                     <h4>{RecipeItem.ingredients}</h4>
                 </div>
                 <Link to={`/Cookbook/recipe/${RecipeItem.id}`}></Link>
